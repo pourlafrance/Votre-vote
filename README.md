@@ -30,7 +30,8 @@ chaque groupe.
 
 Chaque texte affiche un contexte. Par défaut, une phrase **factuelle** (type,
 lecture, thématique). Pour un vrai laïus explicatif, renseigner `contextes.json`
-(clé = numéro de scrutin, valeur = phrase **neutre et sourcée**) : cette surcouche
+(clé = numéro de scrutin, valeur = `{ "texte": phrase neutre, "source": URL exacte
+de la page officielle }`, affichée avec un lien « Source ») : cette surcouche
 est prioritaire et **n'est jamais écrasée** par la mise à jour automatique.
 
 ## Mise à jour automatique

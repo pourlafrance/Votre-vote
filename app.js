@@ -87,7 +87,8 @@ function carteTexte(t) {
   c.append(meta);
 
   c.append(el('h2', 't-titre', esc(t.titre || t.titreOfficiel || '')));
-  if (t.contexte) c.append(el('div', 't-contexte', '<span class="ctx-label">De quoi s\'agit-il ?</span>' + esc(t.contexte)));
+  if (t.contexte) c.append(el('div', 't-contexte', '<span class="ctx-label">De quoi s\'agit-il ?</span>' + esc(t.contexte)
+    + (/^https:\/\//.test(t.contexteSource || '') ? ' <a class="ctx-source" href="' + esc(t.contexteSource) + '" target="_blank" rel="noopener">Source</a>' : '')));
 
   const choixBox = el('div', 'choix');
   ['pour', 'contre', 'abstention'].forEach(v => {

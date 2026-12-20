@@ -36,16 +36,16 @@ const THEMES = [
   ['Budget & fiscalité', /budget|finances?|fiscal|imp[oô]t|taxe|s[ée]curit[ée] sociale|\bplf\b|plfss|fin de gestion|frais bancaires|recouvrement des cr[ée]ances|op[ée]rateurs de l.[ée]tat|patrimoine immobilier de l.[ée]tat|compensation financi[eè]re/i],
   ['Travail & retraites', /travail|emploi|retraite|retrait[ée]s|ch[oô]mage|salari|pouvoir d.achat|smic|titres?.restaurant|contrat de professionnalisation|agents publics|fonctionnaires/i],
   ['Agriculture', /agricol|agricultur|agriculteur|p[eê]che|alimentation|[ée]levage|paysan|vignes|apicole|denr[ée]es alimentaires|cultures v[ée]g[ée]tales/i],
-  ['Santé', /sant[ée]|h[oô]pital|m[ée]dic|m[ée]decin|soin|s[ée]curit[ée] sociale|maladie|cancer|infirmier|orthophonist|mortalit[ée] infantile|vapotage|fauteuils roulants|assurance maladie|sclérose|soignants/i],
+  ['Santé', /sant[ée]|h[oô]pital|m[ée]dic|m[ée]decin|soin|s[ée]curit[ée] sociale|maladie|cancer|infirmier|orthophonist|mortalit[ée] infantile|vapotage|fauteuils roulants|assurance maladie|sclérose|soignants|pharmac|audioproth[ée]sistes/i],
   ['Immigration & asile', /immigration|asile|[ée]tranger|s[ée]jour|naturalisation|nationalit[ée]|r[ée]tention/i],
   ['Éducation & recherche', /[ée]ducation|[ée]cole|scolaire|[ée]l[eè]ves|universit|enseignement|recherche|[ée]tudiant/i],
   ['Sécurité & justice', /s[ée]curit[ée]|justice|p[ée]nal|d[ée]linqu|police|terroris|prison|narcotrafic|juridictions?|criminalit[ée]|criminel|procureur|plainte|violences|p[ée]docriminalit|homicide|fraudes?|avoirs saisis|s[ûu]ret[ée]|sapeurs-pompiers|nullit[ée]s|avocat/i],
   ['Environnement & énergie', /environnement|climat|[ée]nergie|nucl[ée]aire|[ée]cologi|renouvelable|pollution|eau\b|hydro[ée]lectric|plastique|chlord[ée]cone|perfluoro|frelon|montagne|v[ée]lique/i],
-  ['Logement', /logement|habitat|loyer|urbanisme|locati|meubl[ée]s de tourisme|sans-abrisme|ascenseur|ascenceur|indivision|indivison|successions?/i],
-  ['Économie & entreprises', /[ée]conomi|entreprise|industri|commerce|consommat|num[ée]rique|simplification|r[ée]seaux sociaux|tiktok|droits voisins|d[ée]bits de boissons|d[ée]marchage|baux commerciaux|vie ch[eè]re|moyens de paiement|transport maritime/i],
-  ['Institutions & élections', /constitution|[ée]lection|r[ée]f[ée]rendum|institution|d[ée]centralisation|collectivit|scrutin|[ée]lus? locaux|[ée]lu local|mandat|candidats|affaires courantes|mayotte|nouvelle-cal[ée]donie|polyn[ée]sie|outre-mer|organique|gouvernance territoriale|vote par correspondance/i],
+  ['Logement', /logement|habitat|loyer|urbanisme|locati|meubl[ée]s de tourisme|sans-abrisme|ascenseur|ascenceur|indivision|indivison|successions?|retrait-gonflement|biens immobiliers/i],
+  ['Économie & entreprises', /[ée]conomi|entreprise|industri|commerce|consommat|num[ée]rique|simplification|r[ée]seaux sociaux|tiktok|droits voisins|d[ée]bits de boissons|d[ée]marchage|baux commerciaux|vie ch[eè]re|moyens de paiement|transport maritime|cin[ée]matograph/i],
+  ['Institutions & élections', /constitution|[ée]lection|r[ée]f[ée]rendum|institution|d[ée]centralisation|collectivit|scrutin|[ée]lus? locaux|[ée]lu local|mandat|candidats|affaires courantes|mayotte|nouvelle-cal[ée]donie|polyn[ée]sie|outre-mer|organique|gouvernance territoriale|vote par correspondance|communes nouvelles/i],
   ['International & défense', /d[ée]fense|arm[ée]e|militaire|international|\btrait[ée]s?\b|ukraine|union europ[ée]enne|\botan\b|gaza|brexit|biens culturels|jeux olympiques/i],
-  ['Société & libertés', /bio[ée]thique|fin de vie|aide [àa] mourir|la[ïi]cit|famille|[ée]galit|discrimination|libert|enfants?|mineurs|parents|devoir conjugal|homosexualit|code noir|r[ée]union en france|crèches|creches|croix de la valeur/i]
+  ['Société & libertés', /bio[ée]thique|fin de vie|aide [àa] mourir|la[ïi]cit|famille|[ée]galit|discrimination|libert|enfants?|mineurs|parents|devoir conjugal|homosexualit|code noir|r[ée]union en france|crèches|creches|croix de la valeur|animal|animaux/i]
 ]
 const themeDe = (txt) => (THEMES.find(([, re]) => re.test(txt)) || ['Autre'])[0]
 
@@ -70,9 +70,15 @@ try {
 function contexteDe(numero, type, lecture, theme) {
   const m = CONTEXTES[String(numero)]
   if (m && typeof m === 'string' && m.trim()) return m.trim()
+  if (m && typeof m === 'object' && m.texte && m.texte.trim()) return m.texte.trim()
   const bits = [type]
   if (lecture) bits.push(lecture)
   return `${bits.join(', ')}. Vote sur l'ensemble du texte. Thématique : ${theme}.`
+}
+// Source précise du contexte manuel (format objet { texte, source }).
+function contexteSourceDe(numero) {
+  const m = CONTEXTES[String(numero)]
+  return m && typeof m === 'object' && /^https:\/\//.test(m.source || '') ? m.source : undefined
 }
 
 // ---- CSV (Datan, séparateur point-virgule, guillemets) ----
@@ -198,6 +204,7 @@ async function main() {
       titre: titrePropre(objet), titreOfficiel: objet,
       type, lecture, theme,
       contexte: contexteDe(numero, type, lecture, theme),
+      contexteSource: contexteSourceDe(numero),
       sort: adopte ? 'adopté' : (sort ? 'rejeté' : ''),
       global, groupes,
       lienTexte: numero ? `https://www.assemblee-nationale.fr/dyn/17/scrutins/${numero}` : 'https://www.assemblee-nationale.fr/dyn/17/scrutins'

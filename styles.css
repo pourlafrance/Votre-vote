@@ -44,6 +44,7 @@ select:focus { outline: 2px solid var(--plf-accent); outline-offset: 1px; }
 .t-titre { font-family: var(--plf-serif); font-size: clamp(20px, 3vw, 26px); font-weight: 600; margin: 0 0 12px; line-height: 1.22; max-width: 44ch; text-wrap: pretty; }
 .t-contexte { font-size: 15px; color: var(--plf-texte-2); margin: 0 0 18px; padding: 2px 0 2px 16px; border-left: 3px solid var(--plf-bord); }
 .t-contexte .ctx-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--plf-muted); font-weight: 600; margin-bottom: 3px; }
+.t-contexte .ctx-source { font-size: 12px; font-weight: 600; color: var(--plf-ink); text-decoration: underline; white-space: nowrap; }
 
 .choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 8px; }
 .choix button { border: 1px solid var(--plf-ink); background: var(--plf-surface); font: inherit; font-size: 16px; font-weight: 600; color: var(--plf-ink); min-height: 52px; padding: 10px; cursor: pointer; transition: .12s; }
